@@ -1,0 +1,27 @@
+.title capacitores
+
+.include ./D1N4148.mod
+
+* LPLA-br - DIODOS (inconclusao)
+* LICENSE: NONE
+* CORRENTE CONTÍNUA
+* GND = 0
+
+***************************************************
+* SETOR DE DESCRIÇÃO SEQUÊNCIAL DO CIRCUITO
+***************************************************
+
+V1      Vin GND 5V PULSE(5v,0v,500ms,10ms,10ms,500ms)
+
+D1      Vin GND D1N4148     ;corrente passa
+D2      GND Vin D1N4148     ;corrente não passa
+
+
+***************************************************
+* SETOR DE PARÂMETROS DA SIMULAÇÃO
+***************************************************
+
+*.op                  ; capacitores->abertos indutores->curto-circuitos não transiente
+.tran 10ms 5000ms        ; transiente em função do tempo [tstep tstop]
+
+.end
