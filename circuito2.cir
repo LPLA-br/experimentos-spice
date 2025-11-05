@@ -1,0 +1,31 @@
+.title correntes
+
+* LPLA-br - LEITURA DE CORRENTES
+* LICENSE: NONE
+* CORRENTE CONTÍNUA
+* GND = 0
+
+***************************************************
+* SETOR DE DESCRIÇÃO SEQUÊNCIAL DO CIRCUITO
+***************************************************
+
+V1 Vin GND 5V        ;fonte elétrica principal 5Volts DC.
+
+R1 Vin Vout 1k        ;resistor pós fonte elétrica principal
+R2 Vout leitor1 2.2k     ;subresistor independente 1
+R3 Vout GND 1k       ;subresistor independente 2
+
+* FONTES ELÉTRICAS DE 0V PARA LEITURA DE CORRENTE (circuitos simples).
+VAmperimetro leitor1 GND 0V ;leitor subresistor independente 1
+
+***************************************************
+* SETOR DE PARÂMETROS DA SIMULAÇÃO
+***************************************************
+
+.option savecurrents
+
+* ALTERNE ENTRE OS DOIS ABAIXO
+.op                  ; capacitores->abertos indutores->curto-circuitos não transiente
+*.tran 1ms 10ms        ; transiente em função do tempo [tstep tstop]
+
+.end

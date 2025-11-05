@@ -1,0 +1,42 @@
+.title capacitores
+
+* LPLA-br - CAPACITORES
+* LICENSE: NONE
+* CORRENTE CONTÍNUA
+* GND = 0
+
+***************************************************
+* SETOR DE DESCRIÇÃO SEQUÊNCIAL DO CIRCUITO
+***************************************************
+
+*PARALELO (ordem importa)
+
+* PULSO QUE FAZ FONTE ELÉTRICA VARIAR EM FUNÇÃO DO TEMPO.
+*Vname <node1> <node2> PULSE(V1 V2 Td Tr Tf Tw Tp)
+*   V1: Initial voltage (e.g., 10V)
+*   V2: Pulsed voltage (e.g., 0V to cut the tension)
+*   Td: Delay time (when the cut begins)
+*   Tr: Rise time (how fast it drops)
+*   Tf: Fall time (how fast it drops)
+*   Tw: Pulse width (how long it stays at V2)
+*   Tp: Period (not relevant for a single cut)
+*
+
+*FONTE ELÉTRICA PRINCIPAL 5VOLTS DC.
+V1      Vin GND 5V PULSE(5v,0v,500ms,10ms,10ms,500ms)
+
+C1      Vin GND 1uF              ;capacitor um microfarad
+C2      Vin GND 1uF              ;capacitor 2 de um microfarad
+
+***************************************************
+* SETOR DE PARÂMETROS DA SIMULAÇÃO
+***************************************************
+
+* FORMA SEM "AMPERIMETRO" PARA FAZER OUTPUT PERSONALIZADO
+.save all
+
+* ANÁLISE TRANSIENTE PARA CIRCUITO COM CAPACITOR
+*.op                  ; capacitores->abertos indutores->curto-circuitos não transiente
+.tran 10ms 5000ms        ; transiente em função do tempo [tstep tstop]
+
+.end

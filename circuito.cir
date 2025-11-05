@@ -1,0 +1,46 @@
+.title bateria_resitor_capacitor
+
+* LPLA-br - REDUTOR DE TENSÃO CAPACITIVO
+* LICENSE: NONE
+* CORRENTE CONTÍNUA
+* GND = 0
+
+* CÓDIGO SPICE INTRODUTÓRIO
+* COMPONENTES DO TIPO ENTRADA SAÍDA
+
+* COMPONENTES DEFINEM OS RÓTULOS
+
+***************************************************
+* SETOR DE DESCRIÇÃO SEQUÊNCIAL DO CIRCUITO
+***************************************************
+
+V1 Vin GND 5V        ;fonte elétrica principal 5Volts DC.
+
+R1 Vin Vout 1k        ;resistor intermediario bateria R2
+R2 Vout GND 500      ;resistor final R2 GROUND
+
+* SAÍDA DA SIMULAÇÃO ( xe-03 igual a x*10⁻³)
+* Vin  - tensão de saída da bateria
+* Vout - tensão de saída do resistor R1
+* v1#branch -> corrente saido da fonte elétrica (negativo)
+
+* CORRENTE É PROVIDA POR
+* i(nome_da_fonte) ou sufixo noma_da_fonte#branch
+* FONTE: ngspice manual p.329
+
+* DIFERENÇA DE POTENCIAL ELÉTRICO ENTRE DOIS PONTOS (TENSÃO)
+* V(nome_da_fonte) ou V(nó_positivo, nó_negativo)
+
+
+
+***************************************************
+* SETOR DE PARÂMETROS DA SIMULAÇÃO
+***************************************************
+
+.option savecurrents
+
+* ALTERNE ENTRE OS DOIS ABAIXO
+*.op                  ; capacitores->abertos indutores->curto-circuitos não transiente
+.tran 100ms 1000ms        ; transiente em função do tempo [tstep tstop]
+
+.end
