@@ -1,0 +1,13 @@
+.title divisor corrente
+
+* COMPARAR COM SIMULAÇÃO DA APLICAÇÃO
+* ANDROID "EveryCircuit"
+
+VCC Vin GND DC 4
+R1 Vin GND 0.002k
+R2 Vin GND 0.004k
+.option savecurrents
+.save all
+*.op
+.tran 100ms 1000ms
+.end

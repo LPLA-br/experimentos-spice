@@ -19,6 +19,7 @@ R3 Vout GND 1k       ;subresistor independente 2
 * SETOR DE PARÂMETROS DA SIMULAÇÃO
 ***************************************************
 
+.option savecurrents
 * FORMA SEM "AMPERIMETRO" PARA FAZER OUTPUT PERSONALIZADO
 .save all @R2[i] @R3[i] @R1[i]
 

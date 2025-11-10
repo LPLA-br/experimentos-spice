@@ -21,7 +21,10 @@ D2      GND Vin D1N4148     ;corrente não passa
 * SETOR DE PARÂMETROS DA SIMULAÇÃO
 ***************************************************
 
-*.op                  ; capacitores->abertos indutores->curto-circuitos não transiente
-.tran 10ms 5000ms        ; transiente em função do tempo [tstep tstop]
+.option savecurrents
+.save all
+
+* .op
+  .tran 10ms 5000ms
 
 .end

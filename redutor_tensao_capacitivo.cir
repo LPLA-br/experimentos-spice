@@ -14,10 +14,10 @@
 * SETOR DE DESCRIÇÃO SEQUÊNCIAL DO CIRCUITO
 ***************************************************
 
-V1 Vin GND 5V        ;fonte elétrica principal 5Volts DC.
+V1 Vin GND DC 5       ;fonte elétrica principal 5Volts DC.
 
 R1 Vin Vout 1k        ;resistor intermediario bateria R2
-R2 Vout GND 500      ;resistor final R2 GROUND
+R2 Vout GND 500       ;resistor final R2 GROUND
 
 * SAÍDA DA SIMULAÇÃO ( xe-03 igual a x*10⁻³)
 * Vin  - tensão de saída da bateria
@@ -38,6 +38,7 @@ R2 Vout GND 500      ;resistor final R2 GROUND
 ***************************************************
 
 .option savecurrents
+.save all
 
 * ALTERNE ENTRE OS DOIS ABAIXO
 *.op                  ; capacitores->abertos indutores->curto-circuitos não transiente
